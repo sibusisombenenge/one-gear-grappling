@@ -28,7 +28,6 @@ Built for One Gear Grappling, a local MMA gym based at Parktown Boys' High Schoo
 
 - Contact form data is passed to the WhatsApp API via `encodeURIComponent` rather than rendered back to the DOM, avoiding reflected XSS risk on the client side
 - Client-side input validation: phone number format check, email format validation, and rate limiting on form submission
-- No backend — static site architecture eliminates server-side attack surface entirely
 
 ## Deployment
 
