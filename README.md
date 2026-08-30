@@ -11,7 +11,7 @@ Built for One Gear Grappling, a local MMA gym based at Parktown Boys' High Schoo
 - Program info (Boxing/Kickboxing, BJJ, MMA, Young Guns) with pricing
 - Instructor profile with MMA record link
 - Weekly schedule overview
-- WhatsApp-integrated contact form with client-side validation
+- Direct WhatsApp integration for instant trial bookings
 - Downloadable indemnity form
 - Hamburger navigation for mobile
 - Fade-in scroll animations
@@ -20,19 +20,20 @@ Built for One Gear Grappling, a local MMA gym based at Parktown Boys' High Schoo
 ## Tech Stack
 
 - HTML5
-- CSS3 (mobile-first, responsive)
+- CSS3 (mobile-first layout, custom animations)
 - Vanilla JavaScript
-- Netlify Forms / WhatsApp Business API (contact)
+- WhatsApp API (pure client-side processing)
 
 ## Security Considerations
 
-- Contact form data is passed to the WhatsApp API via `encodeURIComponent` rather than rendered back to the DOM, avoiding reflected XSS risk on the client side
-- Client-side input validation (phone/email format checks, rate limiting) as defense-in-depth for the WhatsApp integration
+- **XSS mitigation:** User input is captured via JavaScript, sanitised with `encodeURIComponent`, and passed directly to the WhatsApp API deep link. Input is never rendered back to the DOM, eliminating reflected XSS risk.
+- **Client-side validation:** Phone number format checks, email format validation, and rate limiting on form submissions as defense-in-depth.
+- **No data persistence:** The site does not use a backend, server-side form handler, database, or third-party analytics. No user data is stored or transmitted beyond the WhatsApp deep link.
 
 ## Deployment
 
-Deployed via Netlify with GitHub integration — pushes to `main` trigger automatic redeploys.
+Deployed via Netlify with GitHub integration — pushes to the `main` branch trigger automatic redeploys.
 
 ## Status
 
-In progress — awaiting final content from the gym.
+In progress — awaiting final content and media assets from the gym.
