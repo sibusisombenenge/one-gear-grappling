@@ -61,7 +61,7 @@ function prefillContact(program) {
     msg.value = `Hi Andrew, I'm interested in the ${program} program and would like to book a free trial.`;
   }
   document.getElementById("contact-form").scrollIntoView({ behavior: "smooth", block: "start" });
-  setTimeout(() => document.getElementById("fname").focus(), 600);
+  // Auto-focus removed
 }
 
 // ======================================
