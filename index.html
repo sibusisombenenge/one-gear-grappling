@@ -1,381 +1,190 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en-ZA">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>One Gear Grappling</title>
-    <link rel="stylesheet" href="css/styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Train boxing, kickboxing, Brazilian Jiu-Jitsu and MMA with One Gear Grappling in Parktown, Johannesburg.">
+  <title>One Gear Grappling | MMA Gym in Parktown</title>
+  <link rel="icon" href="assets/logopiconly.jpg">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/script.js" defer></script>
 </head>
 <body>
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <a href="#home"><img src="assets/logo.jpg" alt="One Gear Grappling Logo" class="logo-img"></a>
-            
-            <!-- Hamburger Menu Icon -->
-            <div class="menu-toggle" onclick="toggleMenu()">
-                <span class="bar"></span>
-                <span class="bar"></span>
-                <span class="bar"></span>
-            </div>
+  <a class="skip" href="#home">Skip to content</a>
+  <header class="site-header">
+    <div class="frame header-inner">
+      <a class="brand" href="#home"><img src="assets/logopiconly.jpg" alt="" width="50" height="50"><span>One Gear<br>Grappling</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" hidden>Menu</button>
+      <nav id="navigation" aria-label="Main navigation">
+        <a href="#programs">Programs</a><a href="#schedule">Timetable</a><a href="#gym">The gym</a><a href="#instructor">Coach</a><a href="#contact">Contact</a>
+      </nav>
+      <a class="button button-small header-book" href="#book-trial">Book a free trial</a>
+    </div>
+  </header>
 
-            <ul class="nav-links" id="navLinks">
-                <li><a href="#programs" onclick="toggleMenu()">Programs</a></li>
-                <li><a href="#instructor" onclick="toggleMenu()">Instructor</a></li>
-                <li><a href="#about" onclick="toggleMenu()">About</a></li>
-                <li><a href="#schedule" onclick="toggleMenu()">Schedule</a></li>
-                <li><a href="#contact" onclick="toggleMenu()">Contact</a></li>
-            </ul>
-        </div>
-    </nav>
-
-    <!-- Hero Section -->
-    <section id="home" class="hero">
+  <main>
+    <section class="hero" id="home">
+      <div class="frame hero-grid">
         <div class="hero-content">
-            <h1 class="hero-title">ONE GEAR GRAPPLING</h1>
-            <h2 class="hero-subtitle">Mixed Martial Arts Training</h2>
-            <p>Brazilian Jiu-Jitsu & Stand-Up classes for all levels.</p>
-            <a href="#contact" class="btn primary btn-large">Book a Free Trial</a>
+          <p class="eyebrow">Parktown · Johannesburg</p>
+          <h1>Boxing, BJJ<br><span>&amp; MMA.</span></h1>
+          <p class="lede">Train at One Gear Grappling, from your first class to your next round.</p>
+          <div class="actions">
+            <a class="button" href="#book-trial">Book a free trial</a>
+            <a class="button button-outline" href="#schedule">View timetable</a>
+          </div>
         </div>
+        <figure class="hero-media">
+          <img src="assets/gym5-use.JPG" alt="The One Gear Grappling gym with training mats and hanging boxing bags" width="1280" height="960" fetchpriority="high">
+          <figcaption>Parktown Boys’ High School</figcaption>
+        </figure>
+      </div>
     </section>
 
-    <!-- Programs Section (Moved Up) -->
-    <section id="programs" class="programs">
-        <div class="container">
-            <h2 class="text-center">Programs</h2>
-            <div class="program-grid" id="programGrid">
-                
-                <!-- Program 1 -->
-                <div class="program" id="prog1">
-                    <div class="program-inner">
-                        <div class="program-front">
-                            <div>
-                                <h3>Boxing / Kickboxing</h3>
-                                <p>Striking classes covering boxing, kickboxing, footwork, combinations, and conditioning — suitable for all experience levels.</p>
-                                <p class="program-price">R550 <small>/month</small></p>
-                            </div>
-                            <div class="button-group">
-                                <button class="btn primary full-width" onclick="expandProgram('prog1')">Find Out More</button>
-                                <a href="#contact" class="btn secondary full-width">Book Trial</a>
-                            </div>
-                        </div>
-                        <div class="program-back">
-                            <div>
-                                <h3>Boxing / Kickboxing Details</h3>
-                                <p>Our striking program is designed to build devastating power, speed, and precision. You will learn the mechanics of European Boxing mixed with Dutch-style Kickboxing. Sessions include pad work, heavy bag conditioning, and controlled technical sparring to test your skills safely.</p>
-                            </div>
-                            <div class="button-group">
-                                <button class="btn secondary full-width" onclick="closeProgram()">Back</button>
-                                <a href="#contact" class="btn primary full-width">Join Now</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Program 2 -->
-                <div class="program" id="prog2">
-                    <div class="program-inner">
-                        <div class="program-front">
-                            <div>
-                                <h3>Brazilian Jiu-Jitsu</h3>
-                                <p>Structured BJJ classes focusing on ground control, submissions, and positional training under a BJJ black belt professor.</p>
-                                <p class="program-price">R550 <small>/month</small></p>
-                            </div>
-                            <div class="button-group">
-                                <button class="btn primary full-width" onclick="expandProgram('prog2')">Find Out More</button>
-                                <a href="#contact" class="btn secondary full-width">Book Trial</a>
-                            </div>
-                        </div>
-                        <div class="program-back">
-                            <div>
-                                <h3>Brazilian Jiu-Jitsu Details</h3>
-                                <p>BJJ is the ultimate grappling art, empowering smaller individuals to submit larger opponents using leverage and technique. Under Professor Andrew van Zyl, you will dive deep into gi and no-gi techniques, focusing on sweeps, guard passing, escapes, and submission holds.</p>
-                            </div>
-                            <div class="button-group">
-                                <button class="btn secondary full-width" onclick="closeProgram()">Back</button>
-                                <a href="#contact" class="btn primary full-width">Join Now</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Program 3 -->
-                <div class="program" id="prog3">
-                    <div class="program-inner">
-                        <div class="program-front">
-                            <div>
-                                <h3>MMA</h3>
-                                <p>A blend of Stand-Up and BJJ for those who want to train the complete game — striking, takedowns, and ground work combined.</p>
-                                <p class="program-price">R750 <small>/month</small></p>
-                            </div>
-                            <div class="button-group">
-                                <button class="btn primary full-width" onclick="expandProgram('prog3')">Find Out More</button>
-                                <a href="#contact" class="btn secondary full-width">Book Trial</a>
-                            </div>
-                        </div>
-                        <div class="program-back">
-                            <div>
-                                <h3>Mixed Martial Arts Details</h3>
-                                <p>To succeed in MMA, you need to seamlessly transition between striking, wrestling, and ground combat. This comprehensive program blends elite kickboxing with cage wrestling and submission grappling. It is perfect for those looking to compete, or wanting the ultimate challenge.</p>
-                            </div>
-                            <div class="button-group">
-                                <button class="btn secondary full-width" onclick="closeProgram()">Back</button>
-                                <a href="#contact" class="btn primary full-width">Join Now</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Program 4 -->
-                <div class="program" id="prog4">
-                    <div class="program-inner">
-                        <div class="program-front">
-                            <div>
-                                <h3>Young Guns</h3>
-                                <p>A dedicated class offering BJJ/Stand-up/MMA open to all young athletes looking to build discipline, fitness, and martial arts fundamentals.</p>
-                                <p class="program-price">R500 <small>/month</small></p>
-                            </div>
-                            <div class="button-group">
-                                <button class="btn primary full-width" onclick="expandProgram('prog4')">Find Out More</button>
-                                <a href="#contact" class="btn secondary full-width">Book Trial</a>
-                            </div>
-                        </div>
-                        <div class="program-back">
-                            <div>
-                                <h3>Young Guns Details</h3>
-                                <p>Martial arts are unparalleled for instilling confidence, respect, and physical fitness in youth. Our Young Guns program scales down advanced concepts into an engaging, safe, and structured format. We focus on bully-proofing, coordination, and character building.</p>
-                            </div>
-                            <div class="button-group">
-                                <button class="btn secondary full-width" onclick="closeProgram()">Back</button>
-                                <a href="#contact" class="btn primary full-width">Join Now</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
+    <section class="section programs" id="programs" aria-labelledby="programs-title">
+      <div class="frame">
+        <div class="section-head">
+          <div><p class="eyebrow">Programs &amp; pricing</p><h2 id="programs-title">Find your class.</h2></div>
+          <p>Train stand-up, work on your ground game, or bring both together.</p>
         </div>
+        <div class="program-grid">
+          <article class="program">
+            <h3>Boxing &amp; Kickboxing</h3>
+            <p>Build footwork, combinations and conditioning through boxing and kickboxing.</p>
+            <p class="price"><strong>R550</strong> / month</p>
+            <a class="card-link" aria-label="View Boxing &amp; Kickboxing program" href="boxing-kickboxing.html">View program</a>
+          </article>
+          <article class="program">
+            <h3>Brazilian Jiu-Jitsu</h3>
+            <p>Develop control, escapes and submissions on the ground.</p>
+            <p class="price"><strong>R550</strong> / month</p>
+            <a class="card-link" aria-label="View Brazilian Jiu-Jitsu program" href="brazilian-jiu-jitsu.html">View program</a>
+          </article>
+          <article class="program">
+            <h3>Mixed Martial Arts</h3>
+            <p>Connect striking, takedowns and grappling in one program.</p>
+            <p class="price"><strong>R750</strong> / month</p>
+            <a class="card-link" aria-label="View Mixed Martial Arts program" href="mma.html">View program</a>
+          </article>
+          <article class="program">
+            <h3>Young Guns</h3>
+            <p>Martial arts fundamentals for young athletes in a dedicated class.</p>
+            <p class="price"><strong>R500</strong> / month</p>
+            <a class="card-link" aria-label="View Young Guns program" href="young-guns.html">View program</a>
+          </article>
+        </div>
+      </div>
     </section>
 
-    <!-- Instructor Section -->
-    <section id="instructor" class="instructors">
-        <video autoplay loop muted playsinline class="bg-video">
-            <source src="assets/AonegearV.mp4" type="video/mp4">
-        </video>
-        <div class="instructors-overlay">
-            <div class="container">
-                <h2>Instructor</h2>
-                <div class="instructor-card">
-                    <div class="avatar">AV</div>
-                    <div class="instructor-info">
-                        <h3>Andrew van Zyl</h3>
-                        <p class="role">Head Coach — Stand-Up & BJJ | BJJ Black Belt (Professor)</p>
-                        <p class="bio">Andrew van Zyl is a BJJ black belt with a professor stripe and a decorated MMA career spanning 2004 to 2018. A former EFC Heavyweight Champion, he brings over a decade of martial arts experience to every session — focused on discipline, technique, and helping each athlete reach their potential.</p>
-                    </div>
-                </div>
-            </div>
+    <section class="section timetable" id="schedule" aria-labelledby="schedule-title">
+      <div class="frame schedule-grid">
+        <div>
+          <p class="eyebrow">Timetable</p><h2 id="schedule-title">Plan your week.</h2>
+          <p>Check with Andrew before your first session. The training WhatsApp group confirms exact times.</p>
+          <a class="button button-outline" href="https://wa.me/27813020360?text=Hi%20Andrew%2C%20could%20you%20confirm%20this%20week%27s%20training%20times%3F">Confirm on WhatsApp</a>
         </div>
+        <div>
+          <div class="filters" role="group" aria-label="Filter timetable" hidden>
+            <button type="button" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" data-filter="morning" aria-pressed="false">Morning</button>
+            <button type="button" data-filter="youth" aria-pressed="false">Young Guns</button>
+            <button type="button" data-filter="rolling" aria-pressed="false">Rolling</button>
+          </div>
+          <p class="sr-only" id="schedule-status" role="status"></p>
+          <table aria-label="Weekly class times">
+            <thead><tr><th scope="col">Day</th><th scope="col">Class</th><th scope="col">Time</th></tr></thead>
+            <tbody>
+              <tr data-class="morning"><th scope="row">Tuesday</th><td>Morning session</td><td>06:15–07:00</td></tr>
+              <tr data-class="morning"><th scope="row">Wednesday</th><td>Morning session</td><td>06:15–07:00</td></tr>
+              <tr data-class="morning"><th scope="row">Thursday</th><td>Morning session</td><td>06:15–07:00</td></tr>
+              <tr data-class="youth"><th scope="row">Thursday</th><td>Young Guns</td><td>14:15–15:00</td></tr>
+              <tr data-class="rolling"><th scope="row">Saturday</th><td>Rolling</td><td>09:00–10:00</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
     </section>
 
-    <!-- About Section -->
-    <section id="about" class="about">
-        <div class="container">
-            <h2>About Us</h2>
-            <p>One Gear Grappling offers Stand-Up and Brazilian Jiu-Jitsu training for adults and young athletes. Based at Parktown Boys' High School in Johannesburg, the gym is led by former EFC Heavyweight Champion Andrew van Zyl.</p>
-            <p>Whether you're stepping on the mat for the first time or looking to sharpen your skills, everyone is welcome here.</p>
-            <div class="stats">
-                <div class="stat-item">
-                    <h3>10+</h3>
-                    <p>Years of Experience</p>
-                </div>
-                <div class="stat-item">
-                    <h3>1</h3>
-                    <p>Expert Instructor</p>
-                </div>
-            </div>
+    <section class="section coach" data-motion-background id="instructor" aria-labelledby="coach-title">
+      <div class="motion-background" aria-hidden="true">
+        <img src="assets/coach.jpg" alt="" loading="lazy" width="1031" height="626">
+        <video class="motion-video" muted loop playsinline preload="none" data-src="assets/AonegearV.mp4"></video>
+      </div>
+      <div class="frame coach-content">
+        <p class="eyebrow">Head coach</p>
+        <h2 id="coach-title">Andrew<br>van Zyl.</h2>
+        <p>Andrew is a Brazilian Jiu-Jitsu black belt and former EFC Heavyweight Champion. He leads the gym’s stand-up and grappling classes.</p>
+        <div class="coach-actions">
+          <a class="card-link" href="#contact">Get in touch</a>
         </div>
+      </div>
     </section>
 
-    <!-- Schedule Section -->
-    <section id="schedule" class="schedule">
-        <div class="schedule-overlay">
-            <div class="container">
-                <h2>Schedule</h2>
-                <p>Sessions run throughout the week. The times below give a general indication — exact times are confirmed via the training WhatsApp group.<br>Contact Andrew directly to get added and stay in the loop.</p>
-                <div class="table-responsive">
-                    <table class="schedule-table">
-                        <thead>
-                            <tr>
-                                <th>Day</th>
-                                <th>Time</th>
-                                <th>Class</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr><td>Tuesday</td><td>06:15 – 07:00</td><td>Morning Session</td></tr>
-                            <tr><td>Wednesday</td><td>06:15 – 07:00</td><td>Morning Session</td></tr>
-                            <tr><td>Thursday</td><td>06:15 – 07:00</td><td>Morning Session</td></tr>
-                            <tr><td>Thursday</td><td>14:15 – 15:00</td><td>Young Guns</td></tr>
-                            <tr><td>Saturday</td><td>09:00 – 10:00</td><td>Rolling</td></tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
+    <section class="section gym" id="gym" aria-labelledby="gym-title">
+      <div class="frame">
+        <div class="gallery-heading">
+          <h2 id="gym-title">Where we train.</h2>
         </div>
+        <div class="gym-gallery">
+          <div class="gallery-track">
+            <figure class="gallery-room"><img src="assets/gym5-use.JPG" alt="Training mats and hanging heavy bags at One Gear Grappling" loading="lazy"></figure>
+            <figure class="gallery-banners"><img src="assets/wall_side.jpeg" alt="Fight banners and training pads along the gym wall" loading="lazy"></figure>
+            <figure class="gallery-banner-detail"><img src="assets/gallery-fight-banners.jpeg" alt="Close-up of Andrew van Zyl’s fight banners" loading="lazy"></figure>
+            <figure class="gallery-gloves"><img src="assets/gloves.jpeg" alt="Boxing gloves on the training mats" loading="lazy"></figure>
+            <figure class="gallery-mural"><img src="assets/chalkFigure.jpeg" alt="Chalk artwork of a martial artist on the brick wall" loading="lazy"></figure>
+            <figure class="gallery-entrance"><img src="assets/entrance_door.jpeg" alt="One Gear Grappling sign above the gym entrance" loading="lazy"></figure>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="contact">
-        <div class="container">
-            <div class="text-center">
-                <h2>Contact Us</h2>
-                <p style="margin-bottom: 40px; color: #555;">Ready to start? Get in touch and Andrew will take it from there.</p>
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="frame contact-grid">
+        <div class="booking" id="book-trial">
+          <span class="trial-anchor" id="trial-boxing-kickboxing"></span>
+          <span class="trial-anchor" id="trial-brazilian-jiu-jitsu"></span>
+          <span class="trial-anchor" id="trial-mma"></span>
+          <span class="trial-anchor" id="trial-young-guns"></span>
+          <p class="eyebrow">Your first session</p><h2 id="contact-title">Come train<br>with us.</h2>
+          <p>Tell Andrew which class you’d like to try. You can review your message in WhatsApp before sending.</p>
+          <form id="trial-form" hidden>
+            <div class="booking-field">
+              <label for="trial-name">Your name</label>
+              <input id="trial-name" name="name" autocomplete="name" required maxlength="80">
             </div>
-            
-            <div class="contact-wrapper">
-                <div class="contact-left">
-                    <div class="contact-info-list">
-                        <div class="info-block">
-                            <h4>Email</h4>
-                            <p>coach@onegeargrappling.co.za</p>
-                        </div>
-                        <div class="info-block">
-                            <h4>WhatsApp</h4>
-                            <p>+27 81 302 0360</p>
-                        </div>
-                        <div class="info-block">
-                            <h4>Location</h4>
-                            <p>Parktown Boys' High School, 20 Wellington Rd, Parktown, Johannesburg, 2193</p>
-                        </div>
-                    </div>
-                    
-                    <div class="indemnity-box">
-                        <h4>New Members</h4>
-                        <p>Before your first session, all new members must complete a signed indemnity form. Download it below and send it to Andrew via WhatsApp.</p>
-                        <a href="assets/indemnity.pdf" class="btn secondary full-width" target="_blank">Download Form</a>
-                    </div>
-                </div>
-
-                <div class="contact-right">
-                    <form id="contactForm" class="contact-form">
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label>First Name</label>
-                                <input type="text" id="firstName" placeholder="First name">
-                            </div>
-                            <div class="form-group">
-                                <label>Last Name</label>
-                                <input type="text" id="lastName" placeholder="Last name">
-                            </div>
-                        </div>
-                        <div class="form-group">
-                            <label>Phone Number</label>
-                            <input type="tel" id="phone" placeholder="+27 81 234 5678">
-                        </div>
-                        <div class="form-group">
-                            <label>Program of Interest</label>
-                            <select id="programSelect">
-                                <option value="">Select a program</option>
-                                <option value="Boxing / Kickboxing">Boxing / Kickboxing</option>
-                                <option value="BJJ">Brazilian Jiu-Jitsu</option>
-                                <option value="MMA">MMA</option>
-                                <option value="Young Guns">Young Guns</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label>Message</label>
-                            <textarea id="message" rows="4" placeholder="I'd like to book a free trial..."></textarea>
-                        </div>
-                        <button type="button" class="btn primary full-width" onclick="sendWhatsApp()">Send via WhatsApp</button>
-                    </form>
-                </div>
+            <div class="booking-field">
+              <label for="trial-program">Program of interest</label>
+              <select id="trial-program" name="program">
+                <option value="">Not sure yet</option>
+                <option value="boxing-kickboxing">Boxing &amp; Kickboxing</option>
+                <option value="brazilian-jiu-jitsu">Brazilian Jiu-Jitsu</option>
+                <option value="mma">Mixed Martial Arts</option>
+                <option value="young-guns">Young Guns</option>
+              </select>
             </div>
+            <div class="booking-field">
+              <label for="trial-note">Anything you’d like Andrew to know? <span>(optional)</span></label>
+              <textarea id="trial-note" name="note" rows="2" maxlength="500"></textarea>
+            </div>
+            <button class="button" type="submit">Continue to WhatsApp</button>
+          </form>
+          <noscript><p><a href="https://wa.me/27813020360">Message Andrew on WhatsApp</a></p></noscript>
         </div>
+        <div class="visit">
+          <h3>Find the gym</h3>
+          <address>Parktown Boys’ High School<br>20 Wellington Rd, Parktown<br>Johannesburg, 2193</address>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Parktown+Boys+High+School+20+Wellington+Road+Johannesburg">Get directions</a>
+          <a href="mailto:coach@onegeargrappling.co.za">Email the coach</a>
+          <figure class="entrance">
+            <img src="assets/entrance_door.jpeg" alt="One Gear Grappling sign above the gym entrance" loading="lazy" width="1536" height="2048">
+            <figcaption>Look for this sign at the entrance.</figcaption>
+          </figure>
+          <div class="indemnity"><p>New members need to sign the indemnity form before training.</p><a href="assets/indemnity.pdf" download="one-gear-grappling-indemnity.pdf">Download indemnity form</a></div>
+        </div>
+      </div>
     </section>
+  </main>
 
-    <!-- Footer Section -->
-    <footer class="site-footer">
-        <div class="container footer-content">
-            <div class="footer-brand">
-                <h2>ONE GEAR GRAPPLING</h2>
-            <div class="footer-logo-wrapper">
-                <img src="assets/logo.jpg" alt="One Gear Icon">
-            </div>
-                <p>Mixed Martial Arts Training in Johannesburg.</p>
-            </div>
-            <div class="footer-links-col">
-                <h4>Explore</h4>
-                <ul>
-                    <li><a href="#home">Home</a></li>
-                    <li><a href="#programs">Programs</a></li>
-                    <li><a href="#instructor">Instructor</a></li>
-                    <li><a href="#about">About</a></li>
-                    <li><a href="#schedule">Schedule</a></li>
-                    <li><a href="#contact">Contact</a></li>
-                </ul>
-            </div>
-        </div>
-        <div class="footer-bottom text-center">
-            <p>&copy; 2026 One Gear Grappling. All rights reserved.</p>
-        </div>
-    </footer>
-
-    <script>
-        // Force scroll to top on load to fix the jumping issue
-        window.history.scrollRestoration = 'manual';
-        window.onload = function() {
-            setTimeout(function() {
-                window.scrollTo(0, 0);
-            }, 10);
-        };
-
-        // Mobile Menu Toggle
-        function toggleMenu() {
-            const navLinks = document.getElementById('navLinks');
-            navLinks.classList.toggle('active');
-        }
-
-        // Smoother Expand/Collapse Logic
-        function expandProgram(id) {
-            const grid = document.getElementById('programGrid');
-            const cards = grid.querySelectorAll('.program');
-            
-            cards.forEach(card => {
-                if(card.id === id) {
-                    card.classList.add('expanded');
-                    card.classList.remove('hidden');
-                    
-                    // Smooth scroll slightly down to center the expanded card on mobile
-                    setTimeout(() => { 
-                        card.scrollIntoView({ behavior: 'smooth', block: 'center' }); 
-                    }, 400);
-                } else {
-                    card.classList.add('hidden');
-                    card.classList.remove('expanded');
-                }
-            });
-        }
-
-        function closeProgram() {
-            const grid = document.getElementById('programGrid');
-            const cards = grid.querySelectorAll('.program');
-            
-            cards.forEach(card => {
-                card.classList.remove('expanded');
-                card.classList.remove('hidden');
-            });
-            // Removed the aggressive scroll back to fix the clunky jump
-        }
-
-        function sendWhatsApp() {
-            const firstName = document.getElementById('firstName').value;
-            const lastName = document.getElementById('lastName').value;
-            const program = document.getElementById('programSelect').value;
-            const message = document.getElementById('message').value;
-            
-            const text = `Hi Andrew, my name is ${firstName} ${lastName}. I am interested in the ${program} program. ${message}`;
-            window.open(`https://wa.me/27813020360?text=${encodeURIComponent(text)}`, '_blank');
-        }
-    </script>
+  <footer><div class="frame footer-inner"><a class="brand" href="#home">One Gear Grappling</a><span>Parktown · Johannesburg</span></div></footer>
 </body>
 </html>

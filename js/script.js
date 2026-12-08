@@ -1,166 +1,137 @@
-// ======================================
-// Hamburger Menu
-// ======================================
-const hamburger = document.getElementById("hamburger");
-const navLinks = document.getElementById("nav-links");
+const menu = document.querySelector('.menu-toggle');
+const navigation = document.querySelector('#navigation');
 
-hamburger.addEventListener("click", () => {
-  hamburger.classList.toggle("open");
-  navLinks.classList.toggle("open");
-});
+document.documentElement.classList.add('js');
+menu.hidden = false;
 
 function closeMenu() {
-  hamburger.classList.remove("open");
-  navLinks.classList.remove("open");
+  menu.setAttribute('aria-expanded', 'false');
 }
 
-// ======================================
-// Active Navigation Highlight
-// ======================================
-const sections = document.querySelectorAll("section");
-const links = document.querySelectorAll(".nav-links a");
-
-window.addEventListener("scroll", () => {
-  let current = "";
-  sections.forEach(section => {
-    if (pageYOffset >= section.offsetTop - 120) {
-      current = section.getAttribute("id");
-    }
-  });
-  links.forEach(link => {
-    link.classList.remove("active");
-    if (link.getAttribute("href") === "#" + current) {
-      link.classList.add("active");
-    }
-  });
+menu.addEventListener('click', () => {
+  const isExpanded = menu.getAttribute('aria-expanded') === 'true';
+  menu.setAttribute('aria-expanded', String(!isExpanded));
 });
 
-// ======================================
-// Fade In Sections
-// ======================================
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) entry.target.classList.add("show");
-  });
-}, { threshold: 0.15 });
-
-document.querySelectorAll(".fade-in").forEach(section => {
-  observer.observe(section);
+navigation.addEventListener('click', (event) => {
+  if (event.target.closest('a')) closeMenu();
 });
 
-// ======================================
-// Prefill Contact Form from Program Buttons
-// ======================================
-function prefillContact(program) {
-  const select = document.getElementById("program");
-  if (select) {
-    select.value = program;
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+    closeMenu();
+    menu.focus();
   }
-  const msg = document.getElementById("message");
-  if (msg && !msg.value) {
-    msg.value = `Hi Andrew, I'm interested in the ${program} program and would like to book a free trial.`;
-  }
-  document.getElementById("contact-form").scrollIntoView({ behavior: "smooth", block: "start" });
-  // Auto-focus removed
+});
+
+const filters = document.querySelector('.filters');
+
+if (filters) {
+  const filterButtons = filters.querySelectorAll('button');
+  const rows = document.querySelectorAll('#schedule tbody tr');
+  const scheduleStatus = document.querySelector('#schedule-status');
+
+  filters.hidden = false;
+
+  filters.addEventListener('click', (event) => {
+    const selected = event.target.closest('button[data-filter]');
+    if (!selected) return;
+
+    for (const button of filterButtons) {
+      button.setAttribute('aria-pressed', String(button === selected));
+    }
+
+    let visibleCount = 0;
+    for (const row of rows) {
+      row.hidden = selected.dataset.filter !== 'all' && row.dataset.class !== selected.dataset.filter;
+      if (!row.hidden) visibleCount += 1;
+    }
+
+    scheduleStatus.textContent = visibleCount === 1
+      ? 'Showing 1 session.'
+      : `Showing ${visibleCount} sessions.`;
+  });
 }
 
-// ======================================
-// Validation Helpers
-// ======================================
-function validateEmail(email) {
-  const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  return re.test(email.trim());
-}
+const backgroundMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-function validatePhone(phone) {
-  // Accept SA formats: 0XX XXX XXXX, +27XX XXX XXXX, digits only variants
-  const cleaned = phone.replace(/[\s\-()]/g, "");
-  return /^(\+27|0)[0-9]{9}$/.test(cleaned);
-}
+for (const background of document.querySelectorAll('[data-motion-background]')) {
+  const video = background.querySelector('.motion-video');
+  let inView = false;
 
-function normalizePhone(phone) {
-  const cleaned = phone.replace(/[\s\-()]/g, "");
-  if (cleaned.startsWith("0")) return "+27" + cleaned.slice(1);
-  return cleaned;
-}
-
-// ======================================
-// Rate Limiting
-// ======================================
-let lastSubmit = 0;
-const RATE_LIMIT_MS = 30000; // 30 seconds
-
-// ======================================
-// Contact Form — WhatsApp Submit
-// ======================================
-const form = document.getElementById("contact-form");
-
-if (form) {
-  form.addEventListener("submit", function(e) {
-    e.preventDefault();
-
-    const now = Date.now();
-    if (now - lastSubmit < RATE_LIMIT_MS) {
-      const wait = Math.ceil((RATE_LIMIT_MS - (now - lastSubmit)) / 1000);
-      document.getElementById("form-feedback").textContent =
-        `Please wait ${wait} seconds before sending again.`;
+  function updateVideo() {
+    if (!inView || backgroundMotion.matches) {
+      video.pause();
       return;
     }
 
-    const fname = document.getElementById("fname").value.trim();
-    const lname = document.getElementById("lname").value.trim();
-    const phone = document.getElementById("phone").value.trim();
-    const email = document.getElementById("email").value.trim();
-    const program = document.getElementById("program").value;
-    const message = document.getElementById("message").value.trim();
+    if (!video.hasAttribute('src')) video.src = video.dataset.src;
+    video.play().catch(() => {
+      // The still image remains visible if the browser blocks autoplay.
+    });
+  }
 
-    let valid = true;
-
-    // Phone validation
-    const phoneError = document.getElementById("phone-error");
-    if (!validatePhone(phone)) {
-      phoneError.textContent = "Please enter a valid SA phone number (e.g. 081 302 0360 or +27813020360).";
-      valid = false;
-    } else {
-      phoneError.textContent = "";
-    }
-
-    // Email validation
-    const emailError = document.getElementById("email-error");
-    if (!validateEmail(email)) {
-      emailError.textContent = "Please enter a valid email address.";
-      valid = false;
-    } else {
-      emailError.textContent = "";
-    }
-
-    // Required fields
-    if (!fname || !lname) {
-      document.getElementById("form-feedback").textContent = "Please enter your first and last name.";
-      valid = false;
-    }
-
-    if (!valid) return;
-
-    lastSubmit = now;
-
-    // Build WhatsApp message
-    const waMessage = [
-      `Hi Andrew, I'd like to enquire about One Gear Grappling.`,
-      ``,
-      `Name: ${fname} ${lname}`,
-      `Phone: ${normalizePhone(phone)}`,
-      `Email: ${email}`,
-      program ? `Program: ${program}` : "",
-      message ? `Message: ${message}` : "",
-    ].filter(Boolean).join("\n");
-
-    const waURL = `https://wa.me/27813020360?text=${encodeURIComponent(waMessage)}`;
-    window.open(waURL, "_blank");
-
-    document.getElementById("form-feedback").textContent =
-      "WhatsApp opened with your details. Send the message to Andrew to get started!";
-
-    form.reset();
+  video.addEventListener('playing', () => video.classList.add('has-played'));
+  backgroundMotion.addEventListener('change', () => {
+    if (backgroundMotion.matches) video.classList.remove('has-played');
+    updateVideo();
   });
+
+  const observer = new IntersectionObserver(([entry]) => {
+    inView = entry.isIntersecting;
+    updateVideo();
+  });
+  observer.observe(background);
+}
+
+const trialForm = document.querySelector('#trial-form');
+
+if (trialForm) {
+  trialForm.hidden = false;
+  const program = trialForm.elements.program;
+  const name = trialForm.elements.name;
+
+  function selectTrialProgram() {
+    const anchor = location.hash.slice(1);
+    if (!anchor.startsWith('trial-')) return;
+    const requested = anchor.slice('trial-'.length);
+    if ([...program.options].some((option) => option.value === requested)) {
+      program.value = requested;
+    }
+  }
+
+  window.addEventListener('hashchange', selectTrialProgram);
+  selectTrialProgram();
+
+  name.addEventListener('input', () => name.setCustomValidity(''));
+
+  trialForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const visitor = name.value.trim();
+    if (!visitor) {
+      name.setCustomValidity('Please enter your name.');
+      name.reportValidity();
+      return;
+    }
+
+    const interest = program.value ? ` for ${program.selectedOptions[0].textContent}` : '';
+    const note = trialForm.elements.note.value.trim();
+    const message = `Hi Andrew, I'm ${visitor} and I'd like to book a free trial${interest}.`;
+    location.href = `https://wa.me/27813020360?text=${encodeURIComponent(note ? message + '\n\n' + note : message)}`;
+  });
+}
+
+const gallery = document.querySelector('.gym-gallery');
+
+if (gallery) {
+  const track = gallery.querySelector('.gallery-track');
+  const firstSlide = track.firstElementChild.cloneNode(true);
+  firstSlide.setAttribute('aria-hidden', 'true');
+  firstSlide.querySelector('img').alt = '';
+  track.append(firstSlide);
+
+  const observer = new IntersectionObserver(([entry]) => {
+    gallery.classList.toggle('is-visible', entry.isIntersecting);
+  });
+  observer.observe(gallery);
 }
