@@ -86,25 +86,12 @@ nav a:hover { color: var(--accent); }
 .hero h1 {
   font-size: clamp(4rem, 8vw, 9rem);
   margin-block: 1.125rem 1.5rem;
-  animation: reveal 480ms ease-out both;
 }
 .hero h1 span { color: var(--muted); }
 .lede { color: var(--muted); font-size: clamp(1.05rem, 1.5vw, 1.3rem); max-width: 29ch; }
 .actions { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.75rem; }
-.hero-media { display: grid; min-width: 0; }
-.hero-media > * { grid-area: 1 / 1; }
+.hero-media { min-width: 0; }
 .hero-media img { width: 100%; aspect-ratio: 1.16; height: auto; object-fit: cover; object-position: 56% 55%; filter: grayscale(1) brightness(.82); }
-.hero-media figcaption {
-  z-index: 1;
-  align-self: end;
-  justify-self: start;
-  margin: 1rem;
-  padding: .38rem .68rem;
-  color: var(--white);
-  background: var(--ink);
-  font-size: .875rem;
-}
-@keyframes reveal { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
 
 .programs { background: var(--paper); }
 .section-head { display: flex; align-items: end; justify-content: space-between; gap: 1.5rem; margin-bottom: 2rem; }
@@ -215,7 +202,6 @@ footer { color: var(--muted); border-top: 1px solid var(--border-dark); }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .hero h1 { animation: none; }
   .button { transition: none; }
 }
 
@@ -225,6 +211,10 @@ footer { color: var(--muted); border-top: 1px solid var(--border-dark); }
 }
 .program-grid { background: #fafafa; }
 .program .card-link { display: inline-block; margin-top: .7rem; }
+.program { position: relative; }
+.program .card-link::after { content: ""; position: absolute; inset: 0; }
+.program:focus-within { outline: 2px solid currentColor; outline-offset: -2px; }
+
 .entrance {
   display: grid;
   position: relative;
@@ -277,6 +267,9 @@ footer { color: var(--muted); border-top: 1px solid var(--border-dark); }
 }
 .program-info h2 { font-size: clamp(1.65rem, 3vw, 2.8rem); }
 .program-info p { max-width: 52ch; color: #454545; }
+.class-kit { max-width: 52ch; padding-inline-start: 1.25em; color: #454545; }
+.class-kit li + li { margin-top: .45em; }
+
 .program-visit { border-top: 1px solid var(--line); padding-top: 1.25rem; margin-top: 2.4rem; }
 .program-visit a { display: inline-block; margin: .5rem 1rem 0 0; }
 
@@ -362,4 +355,64 @@ footer { color: var(--muted); border-top: 1px solid var(--border-dark); }
   .boxing-intro .motion-background::after {
     background: linear-gradient(180deg, rgba(0,0,0,.12) 55%, #111111 100%);
   }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .has-scroll-reveal:not(:focus-within) {
+    animation: section-reveal 320ms cubic-bezier(.22, .61, .36, 1);
+  }
+
+  @keyframes section-reveal {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+.program-info--bjj { align-items: start; grid-template-areas: "expect artwork" "first artwork"; grid-template-rows: min-content 1fr; }
+.program-info--bjj > section:first-child { grid-area: expect; }
+.program-info--bjj > section:last-child { grid-area: first; }
+.bjj-artwork {
+  grid-area: artwork;
+  position: relative;
+  margin: 0;
+  width: min(100%, 22.5rem);
+  justify-self: center;
+  overflow: hidden;
+  background: #000000;
+}
+.bjj-artwork img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.artwork-trigger {
+  display: block;
+  position: relative;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.artwork-trigger:focus-visible { outline-offset: -3px; }
+.artwork-trigger video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  visibility: hidden;
+  pointer-events: none;
+}
+.artwork-trigger video.is-playing { visibility: visible; }
+@media (prefers-reduced-motion: no-preference) {
+  .chalk-artwork:has(video.is-playing) img { visibility: hidden; }
+}
+@media (max-width: 740px) {
+  .program-info--bjj { grid-template-areas: "expect" "artwork" "first"; grid-template-rows: auto; }
+  .bjj-artwork { justify-self: start; width: min(100%, 19rem); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .artwork-trigger video.is-playing { visibility: hidden; }
 }

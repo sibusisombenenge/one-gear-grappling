@@ -135,3 +135,68 @@ if (gallery) {
   });
   observer.observe(gallery);
 }
+
+if ('IntersectionObserver' in window) {
+  const revealTargets = document.querySelectorAll(
+    '.programs > .frame, .timetable > .frame, .coach-content, .gym > .frame, .contact > .frame, .program-info, .program-visit'
+  );
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      observer.unobserve(entry.target);
+      entry.target.classList.add('has-scroll-reveal');
+    }
+  });
+
+  for (const target of revealTargets) {
+    if (target.closest('[hidden]') || target.getBoundingClientRect().top >= window.innerHeight) {
+      revealObserver.observe(target);
+    }
+  }
+}
+
+const artworkTriggers = document.querySelectorAll('[data-artwork-trigger]');
+if (artworkTriggers.length) {
+  const artworkMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  for (const trigger of artworkTriggers) {
+    const video = trigger.querySelector('video');
+
+    function playArtwork() {
+      if (artworkMotion.matches || !video.paused) return;
+      if (!video.hasAttribute('src')) video.src = video.dataset.src;
+      video.currentTime = 0;
+      video.play().catch(() => {
+        // Keep the original artwork visible if playback is unavailable.
+      });
+    }
+
+    function showStill() {
+      video.classList.remove('is-playing');
+    }
+
+    trigger.addEventListener('pointerenter', (event) => {
+      if (event.pointerType === 'mouse') playArtwork();
+    });
+    trigger.addEventListener('click', playArtwork);
+    video.addEventListener('playing', () => video.classList.add('is-playing'));
+    video.addEventListener('pause', showStill);
+    video.addEventListener('ended', showStill);
+
+    artworkMotion.addEventListener('change', () => {
+      if (artworkMotion.matches) video.pause();
+    });
+
+    if ('IntersectionObserver' in window) {
+      const playOnView = trigger.hasAttribute('data-play-on-view');
+      let wasInView = false;
+      const viewThreshold = 0.35;
+      const observer = new IntersectionObserver(([entry]) => {
+        const inView = entry.isIntersecting && entry.intersectionRatio >= viewThreshold;
+        if (!entry.isIntersecting) video.pause();
+        if (playOnView && inView && !wasInView) playArtwork();
+        wasInView = inView;
+      }, { threshold: playOnView ? [0, viewThreshold] : 0 });
+      observer.observe(trigger);
+    }
+  }
+}
